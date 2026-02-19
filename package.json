@@ -1,0 +1,19 @@
+{
+  "name": "merge-images",
+  "version": "1.0.0",
+  "description": "PHP/JavaScript application for merging and manipulating images",
+  "private": true,
+  "scripts": {
+    "lint": "eslint *.js",
+    "lint:fix": "eslint --fix *.js",
+    "format": "prettier --write *.js *.json",
+    "format:check": "prettier --check *.js *.json"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
