@@ -1,0 +1,57 @@
+{
+  "compilerOptions": {
+    // Enable type checking for JavaScript files
+    "allowJs": true,
+    "checkJs": true,
+    
+    // No emit - we're only using this for type checking
+    "noEmit": true,
+    
+    // Module system
+    "module": "ES2022",
+    "moduleResolution": "node",
+    "target": "ES2022",
+    
+    // Strict type checking
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    
+    // Additional checks
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    
+    // Enable better IDE support
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"],
+    
+    // Skip lib checks for faster checking
+    "skipLibCheck": true,
+    
+    // Allow default imports from modules with no default export
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    
+    // Better error messages
+    "pretty": true
+  },
+  "include": [
+    "*.js",
+    "src/**/*.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "vendor",
+    "coverage",
+    ".git",
+    "tests/**/*.js"
+  ]
+}

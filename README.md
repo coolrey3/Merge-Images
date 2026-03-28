@@ -177,6 +177,14 @@ npm run format:check   # check with Prettier
 npm run format         # apply Prettier formatting
 ```
 
+### Type checking
+
+```bash
+npm run type-check     # TypeScript type checking for JavaScript files
+```
+
+The project uses TypeScript's type checker to validate JavaScript code via JSDoc comments. Type definitions are in `tsconfig.json`.
+
 ### PHP syntax check
 
 ```bash
@@ -219,6 +227,7 @@ GitHub Actions runs automatically on every push and pull request:
 
 - **JavaScript Tests** — Vitest with coverage reports
 - **JavaScript Lint** — ESLint + Prettier
+- **TypeScript Type Check** — JSDoc-based type checking with TypeScript compiler
 - **PHP Tests** — PHPUnit on PHP 8.1, 8.2, 8.3
 - **PHP Syntax Check** — `php -l` across multiple versions
 - **PHP CodeSniffer** — PSR-12 style check
