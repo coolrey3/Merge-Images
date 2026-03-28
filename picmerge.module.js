@@ -2,11 +2,24 @@
 // Exports functions for canvas-based image merging with error handling
 
 /**
+ * @typedef {Object} MergeOptions
+ * @property {number} [img1X=0] - X position for first image
+ * @property {number} [img1Y=0] - Y position for first image
+ * @property {number} [img1Width=328] - Width for first image
+ * @property {number} [img1Height=526] - Height for first image
+ * @property {number} [img2X=15] - X position for second image
+ * @property {number} [img2Y=85] - Y position for second image
+ * @property {number} [img2Width=300] - Width for second image
+ * @property {number} [img2Height=300] - Height for second image
+ * @property {string} [format="image/png"] - Output format (e.g., "image/png", "image/jpeg")
+ */
+
+/**
  * Merges two images on a canvas and returns the result as a data URL
  * @param {HTMLCanvasElement} canvas - The canvas element to draw on
  * @param {string} img1Src - Source URL for background image
  * @param {string} img2Src - Source URL for overlay image
- * @param {Object} options - Merge options
+ * @param {MergeOptions} [options={}] - Merge options
  * @returns {Promise<string>} - Data URL of merged image
  */
 export function mergeImages(canvas, img1Src, img2Src, options = {}) {
@@ -16,6 +29,10 @@ export function mergeImages(canvas, img1Src, img2Src, options = {}) {
     }
 
     const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      return reject(new Error("Failed to get 2D context"));
+    }
+
     const imageObj1 = new Image();
     const imageObj2 = new Image();
 
@@ -57,13 +74,15 @@ export function mergeImages(canvas, img1Src, img2Src, options = {}) {
             const dataUrl = canvas.toDataURL(config.format);
             resolve(dataUrl);
           } catch (error) {
-            reject(new Error(`Failed to draw image 2: ${error.message}`));
+            const err = /** @type {Error} */ (error);
+            reject(new Error(`Failed to draw image 2: ${err.message}`));
           }
         };
 
         imageObj2.src = img2Src;
       } catch (error) {
-        reject(new Error(`Failed to draw image 1: ${error.message}`));
+        const err = /** @type {Error} */ (error);
+        reject(new Error(`Failed to draw image 1: ${err.message}`));
       }
     };
 
@@ -91,6 +110,7 @@ export function createImageElement(dataUrl, width, height) {
  * @param {number} width - Canvas width
  * @param {number} height - Canvas height
  * @throws {Error} - If dimensions are invalid
+ * @returns {void}
  */
 export function validateDimensions(width, height) {
   if (!width || !height || width <= 0 || height <= 0) {
