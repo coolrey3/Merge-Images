@@ -1,3 +1,4 @@
+// @ts-nocheck - Legacy code, use picmerge.module.js for type-safe version
 var c=document.getElementById("myCanvas");
 var ctx=c.getContext("2d");
 var imageObj1 = new Image();
