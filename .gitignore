@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+vendor/
+
+# PHP image cache
+cache/
+*.cache
+
+# Generated images
+*.png
+*.jpg
+*.jpeg
+*.gif
+!*.md
+
+# Test artifacts
+coverage/
+.phpunit.cache/
+.phpunit.result.cache
+
+# Composer
+composer.lock
+
+# NPM
+package-lock.json
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories and files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
