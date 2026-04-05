@@ -22,7 +22,7 @@ coverage/
 composer.lock
 
 # NPM
-package-lock.json
+# package-lock.json should be committed for reproducible builds
 
 # OS artifacts
 .DS_Store
